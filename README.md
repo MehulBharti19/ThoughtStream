@@ -12,7 +12,11 @@
 
 
 ## About penDown
+<<<<<<< HEAD
+penDown is a platform designed to empower you to express your thoughts, ideas, and stories through blogging. This is a basic Node.js application of a blogs website where postgreSQL is used to store all the blogs.
+=======
 penDown is a platform designed to empower you to express your thoughts, ideas, and stories through blogging. This is a basic Node.js application of a blogs website where MongoDB is used to store all the blogs.
+>>>>>>> 4c9ca690261c84249f826614f580b6b7ca13ee77
 
 ## Key Features
 #### Add a New Blog 
@@ -32,8 +36,13 @@ penDown is a platform designed to empower you to express your thoughts, ideas, a
 - EJS
 - Node.js
 - Express
+<<<<<<< HEAD
+- PostgreSQL
+- Prisma ORM
+=======
 - MongoDB
 - Mongoose ODM
+>>>>>>> 4c9ca690261c84249f826614f580b6b7ca13ee77
 - 
 ## Installation
 

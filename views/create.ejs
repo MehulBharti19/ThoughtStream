@@ -1,3 +1,171 @@
+<<<<<<< HEAD
+<main id="top">
+  <div class="overform">
+    <h3>penDown your thoughts here &gt;&gt;&gt;</h3>
+
+    <form action="/view" method="POST" id="form" novalidate>
+      <label for="title">Blog title</label>
+      <input
+        id="title"
+        type="text"
+        name="title"
+        placeholder="A catchy title"
+        required
+        autocomplete="off"
+      />
+
+      <label for="subtitle">Blog subtitle</label>
+      <input
+        id="subtitle"
+        type="text"
+        name="subtitle"
+        placeholder="A short subtitle"
+        required
+        autocomplete="off"
+      />
+
+      <label for="body">Blog body</label>
+      <textarea
+        id="body"
+        name="body"
+        rows="10"
+        placeholder="Write your story..."
+        required
+      ></textarea>
+
+      <label for="author">Author's name</label>
+      <input
+        id="author"
+        type="text"
+        name="author"
+        placeholder="Your name"
+        required
+        autocomplete="name"
+      />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <p style="margin-top: 12px;">
+      <a href="/view">← Back to all blogs</a>
+    </p>
+  </div>
+
+  <a href="#top" class="pagination">&rightarrow; GO TO TOP</a>
+
+  <section class="sticky">
+    <div class="bubbles">
+      <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+      <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+      <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+      <div class="bubble"></div>
+    </div>
+  </section>
+</main>
+
+<style>
+  :root {
+    --ink: rgb(30, 5, 94);
+    --btn-bg: rgba(195, 5, 5, 0.989);
+    --btn-bg-hover: rgba(255, 255, 255, 0.25);
+    --btn-bg-active: rgba(230, 230, 109, 0.5);
+  }
+
+  .overform {
+    width: min(1000px, 92vw);
+    min-height: 60vh;
+    margin: 0 auto;
+    padding-top: 48px;
+  }
+
+  form {
+    display: inline-block;
+    font-size: 1.1rem;
+    color: var(--ink);
+    font-family: 'Times New Roman', Times, serif;
+    width: 100%;
+  }
+
+  #form {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: left;
+  }
+
+  #form label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  #form input,
+  #form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+
+  #form button {
+    padding: 10px 20px;
+    background: var(--btn-bg);
+    border-width: 0;
+    color: rgb(6, 5, 73);
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  #form button:hover { background: var(--btn-bg-hover); }
+  #form button:active { background: var(--btn-bg-active); }
+
+  .pagination {
+    display: inline-block;
+    margin-top: 12px;
+    text-decoration: none;
+  }
+
+  /* bubbles background */
+  .bubbles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+  .bubble {
+    position: absolute;
+    bottom: -100px;
+    width: 40px;
+    height: 40px;
+    background: #05a618;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: rise 10s infinite ease-in;
+  }
+  .bubble:nth-child(1){ width:40px; height:40px; left:10%; animation-duration:8s; }
+  .bubble:nth-child(2){ width:20px; height:20px; left:20%; animation-duration:5s; animation-delay:1s; }
+  .bubble:nth-child(3){ width:50px; height:50px; left:35%; animation-duration:7s; animation-delay:2s; }
+  .bubble:nth-child(4){ width:80px; height:80px; left:50%; animation-duration:11s; }
+  .bubble:nth-child(5){ width:35px; height:35px; left:55%; animation-duration:6s; animation-delay:1s; }
+  .bubble:nth-child(6){ width:45px; height:45%; left:65%; animation-duration:8s; animation-delay:3s; }
+  .bubble:nth-child(7){ width:90px; height:90px; left:70%; animation-duration:12s; animation-delay:2s; }
+  .bubble:nth-child(8){ width:25px; height:25px; left:80%; animation-duration:6s; animation-delay:2s; }
+  .bubble:nth-child(9){ width:15px; height:15px; left:70%; animation-duration:5s; animation-delay:1s; }
+  .bubble:nth-child(10){ width:90px; height:90px; left:25%; animation-duration:10s; animation-delay:4s; }
+
+  @keyframes rise {
+    0%   { bottom: -100px; transform: translateX(0); }
+    50%  { transform: translateX(100px); }
+    100% { bottom: 1080px; transform: translateX(-200px); }
+  }
+</style>
+=======
 <style>
     .overform {
         width: 1000px;
@@ -177,3 +345,4 @@ background: rgba(230, 230, 109, 0.5);
     }
   }
     </style>
+>>>>>>> 4c9ca690261c84249f826614f580b6b7ca13ee77

@@ -1,3 +1,67 @@
+<<<<<<< HEAD
+<script>
+  // Only attach this if you're using the simple .toggle_btn/.dropdown pattern
+  // (If you adopted the new header with .js-menu-toggle, that header already includes its own script.)
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggleBtn   = document.querySelector('.toggle_btn');
+    const dropdown    = document.querySelector('.dropdown');
+    const toggleIcon  = toggleBtn ? toggleBtn.querySelector('i') : null;
+
+    if (!toggleBtn || !dropdown) return;
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = dropdown.classList.toggle('open');
+
+      // Safely switch the icon
+      if (toggleIcon) {
+        toggleIcon.classList.remove('fa-xmark', 'fa-bars');
+        toggleIcon.classList.add(isOpen ? 'fa-xmark' : 'fa-bars', 'fa-sharp', 'fa-solid');
+      }
+    });
+
+    // Close when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!dropdown.classList.contains('open')) return;
+      if (!dropdown.contains(e.target) && !toggleBtn.contains(e.target)) {
+        dropdown.classList.remove('open');
+        if (toggleIcon) {
+          toggleIcon.classList.remove('fa-xmark');
+          toggleIcon.classList.add('fa-bars', 'fa-sharp', 'fa-solid');
+        }
+      }
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dropdown.classList.remove('open');
+        if (toggleIcon) {
+          toggleIcon.classList.remove('fa-xmark');
+          toggleIcon.classList.add('fa-bars', 'fa-sharp', 'fa-solid');
+        }
+      }
+    });
+  });
+</script>
+
+<footer class="footer">
+  &copy; <%= new Date().getFullYear() %> Lakshit • Built with Node.js, Express, PostgreSQL (Neon) & Prisma
+</footer>
+
+<style>
+  .footer {
+    margin-top: 2rem;
+    padding: .75rem 1rem;
+    text-align: center;
+    color: #444;
+    border-top: 1px solid #eee;
+    background: #fafafa;
+    font-size: 0.95rem;
+  }
+  /* Optional: basic dropdown 'open' state if you're using the simple header */
+  .dropdown.open { display: block; }
+</style>
+=======
 
 <script>
     const toggleBtn=document.querySelector('.toggle_btn');
@@ -13,3 +77,4 @@
 <footer class="footer">
     &copy; <%=  new Date().getFullYear(); %>  Lakshit • Built with NodeJs and MondoDB
 </footer>
+>>>>>>> 4c9ca690261c84249f826614f580b6b7ca13ee77
