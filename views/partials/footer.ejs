@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <script>
   // Only attach this if you're using the simple .toggle_btn/.dropdown pattern
   // (If you adopted the new header with .js-menu-toggle, that header already includes its own script.)
@@ -60,3 +61,20 @@
   /* Optional: basic dropdown 'open' state if you're using the simple header */
   .dropdown.open { display: block; }
 </style>
+=======
+
+<script>
+    const toggleBtn=document.querySelector('.toggle_btn');
+    const toggleBtnIcon=document.querySelector('.toggle_btn i');
+    const dropdown=document.querySelector('.dropdown');
+    toggleBtn.onclick=function(){
+        dropdown.classList.toggle('open');
+        const isOpen=dropdown.classList.contains('open');
+        toggleBtnIcon.classList=isOpen?'fa-sharp fa-solid fa-xmark':'fa-sharp fa-solid fa-bars';
+    }
+</script>
+
+<footer class="footer">
+    &copy; <%=  new Date().getFullYear(); %>  Lakshit • Built with NodeJs and MondoDB
+</footer>
+>>>>>>> 4c9ca690261c84249f826614f580b6b7ca13ee77
