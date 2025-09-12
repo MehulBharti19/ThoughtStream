@@ -1,0 +1,94 @@
+<header class="site-header">
+  <nav class="navbar" aria-label="Primary">
+    <div class="logo"><a href="/">penDown</a></div>
+
+    <!-- desktop links -->
+    <ul class="links">
+      <li><a href="/create">Create a New Blog</a></li>
+      <li><a href="/view">View All Blogs</a></li>
+      <li><a href="/about">About Us</a></li>
+    </ul>
+
+    <!-- mobile toggle -->
+    <button
+      class="toggle_btn js-menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+      aria-label="Open menu"
+    >
+      <i class="fa-sharp fa-solid fa-bars" aria-hidden="true"></i>
+      <span class="sr-only">Menu</span>
+    </button>
+  </nav>
+
+  <!-- mobile dropdown -->
+  <ul id="mobileMenu" class="dropdown" role="menu" hidden>
+    <li role="none"><a role="menuitem" href="/create">Create a New Blog</a></li>
+    <li role="none"><a role="menuitem" href="/view">View All Blogs</a></li>
+    <li role="none"><a role="menuitem" href="/about">About Us</a></li>
+  </ul>
+</header>
+
+<style>
+  /* optional: tiny defaults so it works out of the box; feel free to move to your main css */
+  .site-header { position: relative; z-index: 10; }
+  .navbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .links { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .toggle_btn { background: none; border: 0; font-size: 1.25rem; display: none; cursor: pointer; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+  /* mobile dropdown */
+  .dropdown[hidden] { display: none !important; }
+  .dropdown {
+    position: absolute;
+    right: 1rem;
+    top: 100%;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 10px;
+    padding: .5rem .75rem;
+    list-style: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
+  }
+  .dropdown li { margin: .25rem 0; }
+  .dropdown a { display: block; padding: .35rem .25rem; text-decoration: none; }
+
+  /* responsive: hide desktop links, show toggle on small screens */
+  @media (max-width: 768px) {
+    .links { display: none; }
+    .toggle_btn { display: inline-flex; align-items: center; }
+  }
+</style>
+
+<script>
+  // mobile menu toggle (no framework needed)
+  (() => {
+    const btn  = document.querySelector('.js-menu-toggle');
+    const menu = document.getElementById('mobileMenu');
+    if (!btn || !menu) return;
+
+    const close = () => {
+      btn.setAttribute('aria-expanded', 'false');
+      menu.hidden = true;
+    };
+    const toggle = () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      menu.hidden = open;
+    };
+
+    btn.addEventListener('click', toggle);
+
+    // close when clicking outside
+    document.addEventListener('click', (e) => {
+      if (menu.hidden) return;
+      if (!menu.contains(e.target) && !btn.contains(e.target)) close();
+    });
+
+    // close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>

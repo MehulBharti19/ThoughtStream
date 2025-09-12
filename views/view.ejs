@@ -1,0 +1,22 @@
+<ul class="all">
+  <% if (items && items.length) { %>
+    <% items.forEach((blog) => { %>
+      <li>
+        <a href="/view/<%= blog.id %>">
+          <h3><%= blog.title %> &nearr;</h3>
+        </a>
+        <span><%= blog.subtitle %></span>
+
+        <!-- Optional: inline delete button
+        <form action="/view/<%= blog.id %>" method="POST" style="display:inline">
+          <button type="submit">Delete</button>
+        </form>
+        -->
+      </li>
+    <% }) %>
+  <% } else { %>
+    <p>No Blogs</p>
+  <% } %>
+</ul>
+
+<a href="#" class="pagination">&rightarrow; GO TO TOP</a>
