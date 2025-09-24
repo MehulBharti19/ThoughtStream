@@ -13,7 +13,7 @@
 //          title: " penDown ",
 //          description: "Simple Blog created with Nodejs, Express & MongoDb."
 //      }
-    
+
 //      try{
 //     //const data = await Post.find();
 //     res.render('index',{ locals });//we r rendering home page here
@@ -31,7 +31,7 @@
 //              title: "penDown ",
 //              description: "Simple Blog created with Nodejs, Express & MongoDb."
 //          }
-        
+
 //          try{
 //         //const data = await Post.find();
 //         res.render('about',{ locals });//we r rendering about page here
@@ -41,7 +41,7 @@
 //          }
 //         //res.render('index',{locals});//we r rendering home page here
 //         });
-    
+
 
 
 //         // router.get('/create', async (req,res) => {
@@ -50,7 +50,7 @@
 //         //          title: "BlogSphere ",
 //         //          description: "Simple Blog created with Nodejs, Express & MongoDb."
 //         //      }
-            
+
 //         //      try{
 //         //     //const data = await Post.find();
 //         //     res.render('create',{ locals });//we r rendering about page here
@@ -60,40 +60,40 @@
 //         //      }
 //         //     //res.render('index',{locals});//we r rendering home page here
 //         //     });
-        
+
 //             router.get('/create',  async (req, res) => {
 //                 try {
-              
+
 //                   const locals = {
 //                     title: " penDown",
 //                     description: "Free NodeJs User Management System",
 //                   };
-              
+
 //                   res.render('create',{locals});
-              
+
 //                 } catch (error) {
 //                   console.log(error);
 //                 }
-              
+
 //               });
-            
+
 
 //               router.get('/view',  async (req, res) => {
 //                 try {
-              
+
 //                   const locals = {
 //                     title: " penDown",
 //                     description: "Free NodeJs User Management System",
 //                   };
 //                 const items= await Blog.find({});
 //                   res.render('view',{items,locals});
-              
+
 //                 } catch (error) {
 //                   console.log(error);
 //                 }
-              
+
 //               });
-            
+
 //             /**
 //              * POST /
 //              * Admin - Create New Post
@@ -104,7 +104,7 @@
 //                 description: "Simple Blog created with Nodejs, Express & MongoDb."
 //             }
 //                 try {
-                   
+
 //                  const data = new Blog(req.body);//Blog verifies whether the data coming is in the form of model Blog format or not
 //                await  data.save() ;
 //                const items= await Blog.find({});
@@ -120,7 +120,7 @@
 // router.get('/view/:id'/*id is the name of the route parameter, ':' tells that the next part is route parameter and is variable*/,async (req,res)=>{
 //   let slug=req.params.id;//extracting the route parameter which is named id by us
 //    const data = await Blog.findById({_id:slug});
-   
+
 
 //       try{
 //           res.render('details',{title:'Blog Details', data})
@@ -131,7 +131,7 @@
 // });
 
 // router.post('/view/:id',async (req,res)=>{
-  
+
 //       try{
 //         await Blog.deleteOne( { _id: req.params.id } );
 //           res.redirect('/view');
@@ -161,7 +161,7 @@ const adminLayout = '../views/layouts/main';
 
 router.get('', async (req, res) => {
   const locals = {
-    title: 'penDown',
+    title: 'ThoughtStream',
     description: 'Simple Blog created with Node.js, Express & PostgreSQL.',
   };
   try {
